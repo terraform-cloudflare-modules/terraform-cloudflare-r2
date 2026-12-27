@@ -5,17 +5,17 @@ provider schema. The module requires Cloudflare >= 5.28.0 and < 6.0.0, matching 
 Cloudflare modules. The snapshot has no embedded engine/provider provenance, so Formr
 reports that limitation explicitly. Current web documentation can differ from this snapshot.
 
-| Provider resource | Module input | Scope |
-| --- | --- | --- |
-| `cloudflare_r2_bucket` | `buckets`, `defaults`, `account_id`, `name_prefix` | Bucket identity, placement, jurisdiction and storage class |
-| `cloudflare_r2_bucket_cors` | `cors_rules` | Complete CORS rules, with Hetzner-compatible flat fields |
-| `cloudflare_r2_bucket_lifecycle` | `lifecycle_rules` | Deletion, multipart abort and storage transitions |
-| `cloudflare_r2_bucket_lock` | `lock_rules` | Age, Date and Indefinite retention rules |
-| `cloudflare_r2_managed_domain` | `managed_domain` | Explicit public development access |
-| `cloudflare_r2_custom_domain` | `custom_domains` | Existing-zone domain connections, TLS and ciphers |
-| `cloudflare_r2_bucket_event_notification` | `event_notifications` | Event rules routed to existing queues |
-| `cloudflare_r2_data_catalog` | `create_data_catalog` | Activation only; credentials and maintenance are computed |
-| `cloudflare_r2_bucket_sippy` | `modules/sippy` | Source/destination credentials and migration configuration |
+| Provider resource                         | Module input                                       | Scope                                                      |
+| ----------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------- |
+| `cloudflare_r2_bucket`                    | `buckets`, `defaults`, `account_id`, `name_prefix` | Bucket identity, placement, jurisdiction and storage class |
+| `cloudflare_r2_bucket_cors`               | `cors_rules`                                       | Complete CORS rules, with Hetzner-compatible flat fields   |
+| `cloudflare_r2_bucket_lifecycle`          | `lifecycle_rules`                                  | Deletion, multipart abort and storage transitions          |
+| `cloudflare_r2_bucket_lock`               | `lock_rules`                                       | Age, Date and Indefinite retention rules                   |
+| `cloudflare_r2_managed_domain`            | `managed_domain`                                   | Explicit public development access                         |
+| `cloudflare_r2_custom_domain`             | `custom_domains`                                   | Existing-zone domain connections, TLS and ciphers          |
+| `cloudflare_r2_bucket_event_notification` | `event_notifications`                              | Event rules routed to existing queues                      |
+| `cloudflare_r2_data_catalog`              | `create_data_catalog`                              | Activation only; credentials and maintenance are computed  |
+| `cloudflare_r2_bucket_sippy`              | `modules/sippy`                                    | Source/destination credentials and migration configuration |
 
 Every configurable attribute of these resources has a caller-controlled source or a relationship
 to the configured bucket. Read-only attributes are returned in complete objects. This is provider

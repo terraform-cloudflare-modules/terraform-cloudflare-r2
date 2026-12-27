@@ -7,12 +7,12 @@ Supply `account_id`, `bucket_name`, `credentials` and the fields for your chosen
 Destination credentials require R2 write access to that bucket. Source credentials need read access
 to the source objects. Match `jurisdiction` to the destination bucket.
 
-| Source | Configuration | Credentials |
-| --- | --- | --- |
-| `aws` | `source_bucket`, `source_region` | `source_access_key_id`, `source_secret_access_key` |
-| `gcs` | `source_bucket` | `client_email`, `private_key` |
-| `s3` | `source_bucket_url` | `source_access_key_id`, `source_secret_access_key` |
-| `azure` | `source_account_name`, `source_container` | Either `account_key` or `sas_token` |
+| Source  | Configuration                             | Credentials                                        |
+| ------- | ----------------------------------------- | -------------------------------------------------- |
+| `aws`   | `source_bucket`, `source_region`          | `source_access_key_id`, `source_secret_access_key` |
+| `gcs`   | `source_bucket`                           | `client_email`, `private_key`                      |
+| `s3`    | `source_bucket_url`                       | `source_access_key_id`, `source_secret_access_key` |
+| `azure` | `source_account_name`, `source_container` | Either `account_key` or `sas_token`                |
 
 All choices require `destination_access_key_id` and `destination_secret_access_key`. Leave unrelated
 credential fields unset. The Azure source fields are exposed by the checked provider schema; confirm

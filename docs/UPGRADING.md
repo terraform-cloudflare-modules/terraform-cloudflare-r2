@@ -1,9 +1,14 @@
 # Adoption and verification
 
-This is a new R2 module API. Prepare its GitHub repository and Registry publication separately;
-local implementation does not imply publication. No live infrastructure is used by the test suite.
+The root and Sippy modules require Terraform >= 1.8 and `cloudflare/cloudflare >= 5.28.0, < 6.0.0`.
+The test matrix covers Terraform 1.8.5/1.16.6 and OpenTofu 1.11.14/1.13.1.
+Older OpenTofu mock engines crash on null nested attributes.
 
 ## Ownership and adoption
+
+Back up the root configuration's state and commit its dependency lock file. Update the module version,
+run `terraform init -upgrade` (or `tofu init -upgrade`), and review the plan before applying it.
+Keep caller-supplied bucket, domain and notification keys stable to retain resource addresses.
 
 Give each bucket, ruleset, domain and bucket/queue notification pair one Terraform owner.
 Use the installed provider's resource-specific import support; some R2 settings do not support
@@ -34,6 +39,9 @@ and `terraform test` in both the root and `modules/sippy`. Repeat with OpenTofu.
 initializes and validates every tracked example and test fixture and runs TFLint.
 Mock tests require no cloud credentials, but provider executables need working local plugin sockets.
 
+Regenerate both README tables from the repository root with `terraform-docs -c .github/linters/.terraform-docs.yml .`
+and `terraform-docs -c .github/linters/.terraform-docs.yml modules/sippy`.
+
 Generate and check the provider coverage reports:
 
 ```sh
@@ -43,9 +51,11 @@ formr schema modules/sippy -o modules/sippy/docs/SCHEMA.md
 formr check modules/sippy --report modules/sippy/docs/SCHEMA.md
 ```
 
-To use the supplied local snapshot, append `--schema-file secrets/schema.json`. It has no embedded
+To use the local snapshot, append `--schema-file secrets/schema.json`. It has no embedded
 provenance, which is recorded as a warning rather than inventing a release attribution.
 Keep schemas and credentials in gitignored `secrets/`.
+The default policy checks inventory completeness and unresolved analysis. Review the
+[coverage boundaries](COVERAGE.md) separately because Formr does not enforce complete interface coverage.
 
 ## Acceptance before release
 

@@ -35,8 +35,6 @@ module "storage" {
 }
 ```
 
-The Registry address is the intended publication address; use a local path before the first release.
-
 ## Examples
 
 - [Basic](examples/basic): private buckets with shared defaults and explicit names.
@@ -64,23 +62,15 @@ To leave an inherited setting unmanaged for one bucket, move that default to the
 
 Setting `create = false` or removing a bucket plans destruction. Removing an optional
 configuration also destroys its resource; it does not transfer ownership without an API change.
-Only one Terraform resource should own each bucket-wide ruleset, public development domain,
-custom hostname, or bucket/queue notification pair. Use one notification entry per queue and
-place all its rules in that entry. A queue may serve several buckets.
 
 Bucket keys, optional setting presence, nested map keys, and catalog creation flags must be
 known at plan time. Names, account IDs, zone IDs, queue IDs, and nested setting values may be
-computed. Domains and notifications use JSON-encoded `[bucket_key, entry_key]` addresses to
-avoid delimiter collisions; their outputs are nested maps using the original keys.
+computed. Domain and notification outputs are nested maps using the original keys.
 
 ### Familiar inputs and R2 differences
 
 `create`, `name_prefix`, `defaults`, `buckets`, explicit `name`, and the flattened CORS fields
 match the Hetzner module. `buckets`, `ids`, and `names` outputs keep the same role.
-The [R2 S3 compatibility matrix](https://developers.cloudflare.com/r2/api/s3/api/) explains
-why S3 ACLs, bucket policies, versioning and S3 Object Lock are not interchangeable with R2 settings.
-This module has no synthetic `acl`, `policy`, `versioning`, `bucket_prefix`, or `force_destroy` input.
-R2 uses public domains and native bucket lock rules. The provider has no object-emptying option.
 
 `lifecycle_rules` uses R2's native transition objects, with `enabled` defaulting to true and
 `conditions.prefix` defaulting to the empty string. Ages are **seconds**, so use expressions
@@ -96,9 +86,7 @@ S3 governance/compliance modes and do not require enabling versioning at creatio
 
 `location` is a best-effort placement hint; `jurisdiction` is the residency selector and is
 forwarded to all settings that support it. Follow [data location](https://developers.cloudflare.com/r2/reference/data-location/)
-for compatible values. The catalog resource has no jurisdiction input; this module restricts
-catalog activation to the default jurisdiction. Catalog credentials and maintenance fields are
-computed-only in the checked provider schema; activation does not configure those features.
+for compatible values.
 
 ### Access and relationships
 
@@ -108,22 +96,17 @@ Custom domains and r2.dev access are independent. Disable r2.dev explicitly when
 only pass through a custom domain. [Public bucket guidance](https://developers.cloudflare.com/r2/buckets/public-buckets/)
 describes the access paths and the development endpoint's limits.
 
-Notifications target existing Cloudflare Queues via `queue_id`; queue creation and consumers
-belong to their own modules. CORS permits browser requests but does not grant object access.
-Workers can bind to `module.storage.names["uploads"]` using the Workers module's `r2_bucket`
-binding. Object transfer, tokens, cache rules and Zero Trust policies remain separate concerns.
-See [coverage and boundaries](docs/COVERAGE.md) and [provider field coverage](docs/SCHEMA.md).
+Supply an existing queue ID in `queue_id`. CORS permits browser requests but does not grant object access.
+Workers can bind to `module.storage.names["uploads"]` using the Workers module's `r2_bucket` binding.
+See [resource ownership and omissions](docs/ARCHITECTURE.md#coverage) and the [generated schema report](docs/SCHEMA.md).
 
-The module exports complete provider objects, including computed domain, notification and
-catalog attributes. No S3 ARN or single bucket URL is invented: an R2 bucket can have several
-public domains or none. Public hostnames are available through `managed_domains` and
-`custom_domains`; bucket outputs wait for all managed settings.
+An R2 bucket can have several public domains or none, so the module provides neither a single bucket URL nor an S3 ARN.
+Use `managed_domains` and `custom_domains` for public hostnames. Bucket outputs wait for all managed settings.
 
 ### Deletion and migration
 
 Empty buckets before deletion; the module does not delete their objects. Review lock rules,
-clients, queue consumers, and catalog contents before removing resources. Sippy has its own
-lifecycle and sensitive inputs in `modules/sippy`; disabling Sippy does not undo copied data.
+clients, queue consumers, and catalog contents before removing resources.
 Changing a stable map key needs a state move to avoid replacement.
 
 <!-- BEGIN_TF_DOCS -->

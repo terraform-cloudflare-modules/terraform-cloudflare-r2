@@ -24,7 +24,7 @@ Assert observable behavior and compatibility guarantees instead of repeating imp
 Keep generated provider coverage in the [root report](SCHEMA.md) and [Sippy report](../modules/sippy/docs/SCHEMA.md).
 Use the Formr commands in the [upgrade guide][upgrading] to regenerate and check the reports.
 Generated schema reports are excluded from Markdown lint because Formr controls their layout.
-Document provider gaps and module boundaries in [COVERAGE.md](COVERAGE.md).
+Document resource ownership and reasons for omissions in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Documentation style
 

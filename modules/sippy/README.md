@@ -41,7 +41,7 @@ module "migration" {
 }
 ```
 
-The destination bucket must already exist. Use a local source path until the module is published.
+The destination bucket must already exist.
 
 ## Examples
 
@@ -68,7 +68,7 @@ be unknown during planning. `create = false` removes the resource and disables S
 it does not delete the destination or reverse copies. Use only one Sippy owner per bucket.
 The `sippy` output is the complete sensitive object; `enabled` is the provider-reported state.
 
-See [provider field coverage](docs/SCHEMA.md) and the root [coverage boundaries](../../docs/COVERAGE.md).
+See [provider field coverage](docs/SCHEMA.md) and [resource ownership and omissions](../../docs/ARCHITECTURE.md#coverage).
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements

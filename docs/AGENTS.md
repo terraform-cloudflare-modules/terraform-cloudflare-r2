@@ -73,6 +73,6 @@ A person has to be able to read and audit everything here.
 - The root defines bucket settings in `main.tf`, `locals.tf`, `variables.tf`, `outputs.tf` and `versions.tf`.
 - `modules/sippy/` manages one migration and has its own README, schema report and tests.
 - `.github/` holds CI, linter settings, dependency updates, ownership and issue templates.
-- `docs/` holds contributor and upgrade guidance, planned work, provider boundaries in `COVERAGE.md` and the generated `SCHEMA.md`.
+- `docs/` holds contributor and upgrade guidance, planned work, resource ownership in `ARCHITECTURE.md` and the generated `SCHEMA.md`.
 - `examples/basic/` creates private buckets. `examples/full/` covers all root settings. `examples/modules/sippy/` shows the migration sources.
 - Each module's `tests/` includes a `fixtures/unknown/` configuration for values computed during apply.

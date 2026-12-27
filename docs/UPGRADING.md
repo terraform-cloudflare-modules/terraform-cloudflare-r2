@@ -10,7 +10,6 @@ Back up the root configuration's state and commit its dependency lock file. Upda
 run `terraform init -upgrade` (or `tofu init -upgrade`), and review the plan before applying it.
 Keep caller-supplied bucket, domain and notification keys stable to retain resource addresses.
 
-Give each bucket, ruleset, domain and bucket/queue notification pair one Terraform owner.
 Use the installed provider's resource-specific import support; some R2 settings do not support
 import. Do not assume a bucket import adopts CORS, lifecycle, locks, domains, notifications or
 catalog settings. Configure the actual settings first and review the resulting plan.
@@ -30,7 +29,7 @@ quotes in the key. Use the exact address shown by the plan when moving/importing
 
 Removing optional settings or setting creation flags false plans resource destruction, not a
 state-only transfer. Empty a bucket before deleting it. Review retention rules and catalog data
-before destructive changes. Removing Sippy disables migration without deleting copied objects.
+before destructive changes.
 
 ## Local checks
 
@@ -51,11 +50,10 @@ formr schema modules/sippy -o modules/sippy/docs/SCHEMA.md
 formr check modules/sippy --report modules/sippy/docs/SCHEMA.md
 ```
 
-To use the local snapshot, append `--schema-file secrets/schema.json`. It has no embedded
-provenance, which is recorded as a warning rather than inventing a release attribution.
+For an existing schema file, append `--schema-file secrets/schema.json`. Formr warns if the file lacks engine or provider versions.
 Keep schemas and credentials in gitignored `secrets/`.
 The default policy checks inventory completeness and unresolved analysis. Review the
-[coverage boundaries](COVERAGE.md) separately because Formr does not enforce complete interface coverage.
+[resource ownership and omissions](ARCHITECTURE.md#coverage) separately because Formr does not enforce complete interface coverage.
 
 ## Acceptance before release
 

@@ -111,7 +111,8 @@ See [provider field coverage](docs/SCHEMA.md) and [resource ownership and omissi
 
 ## Contributing
 
-See [CONTRIBUTING.md](../../docs/CONTRIBUTING.md) and [UPGRADING.md](../../docs/UPGRADING.md).
+Read the [upgrade guide](../../docs/UPGRADING.md) before changing versions.
+See the [contribution guide](../../docs/CONTRIBUTING.md#development-checks) for development checks and live acceptance.
 
 ## Authors
 

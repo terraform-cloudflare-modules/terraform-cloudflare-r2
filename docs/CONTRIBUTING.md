@@ -13,18 +13,55 @@ Install Terraform, OpenTofu, Bun, pre-commit, terraform-docs, and TFLint, then r
 The hooks format Terraform, regenerate root and submodule documentation, validate configurations,
 and check workflows, spelling, Markdown, and secrets. Shared configuration lives in `.github/linters/`.
 
-Run `terraform init -backend=false`, `terraform validate`, and `terraform test`
-(or the equivalent `tofu` commands) in the root and `modules/sippy/`. Initialize and validate the examples too.
-Each module has native tests in `tests/*.tftest.hcl`. Initialize and validate each `tests/fixtures/unknown/`
-configuration separately to check cases with computed values.
-Follow the [Terraform testing tutorial][testing_tutorial].
+CI covers Terraform 1.8.5/1.16.6 and OpenTofu 1.11.14/1.13.1.
+These versions test module compatibility. Providers may use a different test matrix.
+OpenTofu 1.8.8 can crash when mocking null nested attributes. CI verifies the installed engine version.
+CI discovers directories from tracked files. Stage new files before checking discovery.
+
+Run `terraform init -backend=false`, `terraform validate` and `terraform test` from the root and `modules/sippy/`.
+Repeat with `tofu` in place of `terraform`. Initialize and validate each example and both
+`tests/fixtures/unknown/` configurations separately to check computed inputs.
+Use `tests/*.tftest.hcl` for native test cases. Follow the [Terraform testing tutorial][testing_tutorial].
 Mock the `cloudflare` provider so tests run without cloud credentials or live infrastructure.
+The provider executable needs a working local plugin socket.
 Assert observable behavior and compatibility guarantees instead of repeating implementation details.
 
-Keep generated provider coverage in the [root report](SCHEMA.md) and [Sippy report](../modules/sippy/docs/SCHEMA.md).
-Use the Formr commands in the [upgrade guide][upgrading] to regenerate and check the reports.
-Generated schema reports are excluded from Markdown lint because Formr controls their layout.
-Document resource ownership and reasons for omissions in [ARCHITECTURE.md](ARCHITECTURE.md).
+### Generated documentation
+
+Regenerate the [root report](SCHEMA.md) and [Sippy report](../modules/sippy/docs/SCHEMA.md)
+when providers or module interfaces change.
+Use the engine and provider versions recorded in each report's provenance.
+Run these commands from the repository root after initialization.
+
+```sh
+terraform-docs -c .github/linters/.terraform-docs.yml .
+terraform-docs -c .github/linters/.terraform-docs.yml modules/sippy
+formr schema . -o docs/SCHEMA.md
+formr check . --report docs/SCHEMA.md
+formr schema modules/sippy -o modules/sippy/docs/SCHEMA.md
+formr check modules/sippy --report modules/sippy/docs/SCHEMA.md
+```
+
+Formr's default policy checks for a complete inventory and unresolved analysis. Strict interface checks and
+exception annotations are still unavailable. Review mappings and defaults yourself. A passing check cannot
+tell you whether an omission is intentional. Document ownership and omissions in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+Keep provider configuration in the calling root. Let the provider assign resource IDs and other computed attributes.
+
+Formr controls report layout. CI and pre-commit exclude the reports from Markdown lint.
+To reuse a `terraform providers schema -json` snapshot without starting the provider, append
+`--schema-file secrets/schema.json` to the Formr commands. Keep snapshots and credentials in the
+ignored `secrets/` directory. Formr warns when engine or provider versions are missing.
+
+Capture engine and provider versions when regenerating the root and Sippy reports.
+
+## Live acceptance
+
+In a dedicated account, create an R2 bucket and verify a second no-change plan. Test jurisdiction
+routing, rule updates and clearing with empty lists, both public access paths, event delivery to
+queues, Sippy enable/update/disable, and catalog activation/deactivation. Verify rule removal and
+resource destruction semantics with the installed provider before adopting existing configuration.
+Mock tests cannot establish API entitlements, credential validity, event delivery or deletion behavior.
 
 ## Documentation style
 
@@ -57,6 +94,10 @@ Manual Release runs may omit the SHA to release the selected branch head; use a 
 semantic-release uses `.releaserc` and conventional commits to publish release notes, tags,
 and the changelog. Configure repository rules to allow its authorized release writes.
 The selected branch must contain a version tag. Include tests for changes to module behavior.
+
+Document changes to engine and provider requirements, inputs, defaults, outputs, map keys and resource
+addresses in the [upgrade guide][upgrading]. Explain replacements and provide `moved` blocks or explicit
+migration steps when addresses change. Keep resource names and keys stable where possible.
 
 ## ℹ️ Commit Message Format
 

@@ -107,7 +107,7 @@ Use `managed_domains` and `custom_domains` for public hostnames. Bucket outputs 
 
 Empty buckets before deletion; the module does not delete their objects. Review lock rules,
 clients, queue consumers, and catalog contents before removing resources.
-Changing a stable map key needs a state move to avoid replacement.
+Changing a stable map key needs a [state move](docs/UPGRADING.md#move-resources-already-in-state) to avoid replacement.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -164,7 +164,8 @@ Changing a stable map key needs a state move to avoid replacement.
 
 ## Contributing
 
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) and [UPGRADING.md](docs/UPGRADING.md).
+Read the [upgrade guide](docs/UPGRADING.md) before changing versions.
+See the [contribution guide](docs/CONTRIBUTING.md#development-checks) for development checks and live acceptance.
 
 ## Authors
 
